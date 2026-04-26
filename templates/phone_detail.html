@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ phone.name }}{% endblock %}
+{% block content %}
+    <a href="/catalog">← Назад в каталог</a>
+
+    <div class="phone-detail">
+        <img src="{{ phone.image }}" alt="{{ phone.name }}" class="detail-image">
+        <div class="info">
+            <h1>{{ phone.name }}</h1>
+            <p class="price">{{ phone.price }} ₽</p>
+            <dl>
+                <dt>Год выпуска:</dt>
+                <dd>{{ phone.release_date|date:"d.m.Y" }}</dd>
+                <dt>Поддержка LTE:</dt>
+                <dd>{% if phone.lte_exists %}Да{% else %}—{% endif %}</dd>
+                <dt>Слаг:</dt>
+                <dd>{{ phone.slug }}</dd>
+            </dl>
+        </div>
+    </div>
+{% endblock %}
