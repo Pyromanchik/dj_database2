@@ -9,7 +9,7 @@ class Phone(models.Model):
     image = models.URLField()
     release_date = models.DateField()
     lte_exists = models.BooleanField()
-    slug = models.SlugField(unique=True)
+    slug = models.SlugField(unique=True, db_index=True)
 
     def save(self, *args, **kwargs):
         if not self.slug:
